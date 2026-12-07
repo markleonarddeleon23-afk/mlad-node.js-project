@@ -3,16 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#2563eb" />
     <title>Student Management System</title>
     <link rel="stylesheet" href="/styles.css" />
     <script src="/students.js" defer></script>
   </head>
   <body>
     <main id="login-screen" class="login-card" hidden>
-      <p class="eyebrow">STUDENT RECORDS</p>
-      <h1>Welcome back</h1>
-      <p class="subheading">Log in to manage student records.</p>
+      <h1>Log in</h1>
       <form id="login-form">
         <label>Username<input name="username" autocomplete="username" required /></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
@@ -21,24 +19,15 @@
       </form>
     </main>
     <main id="student-app" hidden>
-      <header class="page-header">
-        <div><p class="eyebrow">STUDENT RECORDS</p><h1>Student Management System</h1></div>
-        <div class="account"><span id="signed-in-user"></span><button id="logout" class="secondary">Log out</button></div>
-      </header>
+      <h1>Student Management System</h1>
       <div class="toolbar">
         <input
           id="search"
           type="search"
-          aria-label="Search by student's name or email"
-          placeholder="Search by student's name or email"
+          aria-label="Enter Student Id"
+          placeholder="Enter Student Id"
         />
-        <button id="search-submit">Search</button>
-        <input
-          id="record-id"
-          type="text"
-          aria-label="Student ID for editing or deleting"
-          placeholder="Student ID for Edit/Delete"
-        />
+        <button id="search-by-id">Search</button>
         <button id="edit-by-id">Edit</button>
         <button id="delete-by-id" class="danger">Delete</button>
         <select id="course-filter" aria-label="Filter by course">
@@ -46,6 +35,8 @@
         </select>
         <button class="primary" id="add-student">Add student</button>
         <button id="refresh" class="secondary">Refresh</button>
+        <span id="signed-in-user" class="account-name"></span>
+        <button id="logout" class="secondary">Log out</button>
       </div>
       <div id="id-error" class="error" role="alert" hidden></div>
       <div id="load-error" class="error" role="alert" hidden></div>
@@ -53,10 +44,10 @@
         <table>
           <thead>
             <tr>
-              <th scope="col" data-sort-header="name" aria-sort="ascending"><button class="sort-button" type="button">Name</button></th>
-              <th scope="col" data-sort-header="email" aria-sort="none"><button class="sort-button" type="button">Email</button></th>
-              <th scope="col" data-sort-header="course" aria-sort="none"><button class="sort-button" type="button">Course</button></th>
-              <th scope="col" data-sort-header="yearLevel" aria-sort="none"><button class="sort-button" type="button">Year level</button></th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Course</th>
+              <th scope="col">Year level</th>
             </tr>
           </thead>
           <tbody id="student-list"></tbody>
