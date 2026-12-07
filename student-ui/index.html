@@ -24,12 +24,10 @@
         <input
           id="search"
           type="search"
-          aria-label="Enter Student Id"
-          placeholder="Enter Student Id"
+          aria-label="Search by student name or email"
+          placeholder="Search by student name or email"
         />
-        <button id="search-by-id">Search</button>
-        <button id="edit-by-id">Edit</button>
-        <button id="delete-by-id" class="danger">Delete</button>
+        <button id="search-button">Search</button>
         <select id="course-filter" aria-label="Filter by course">
           <option value="">All courses</option>
         </select>
@@ -38,7 +36,6 @@
         <span id="signed-in-user" class="account-name"></span>
         <button id="logout" class="secondary">Log out</button>
       </div>
-      <div id="id-error" class="error" role="alert" hidden></div>
       <div id="load-error" class="error" role="alert" hidden></div>
       <div class="table-wrap">
         <table>
@@ -128,7 +125,8 @@
       <div id="details-content"></div>
       <div class="dialog-footer">
         <button class="secondary" data-close>Close</button
-        ><button class="primary" id="edit-details">Edit student</button>
+        ><button class="danger" id="delete-details">Delete student</button>
+        <button class="primary" id="edit-details">Edit student</button>
       </div>
     </dialog>
     <dialog id="delete-dialog" aria-labelledby="delete-title">
@@ -140,7 +138,6 @@
         This will permanently remove <strong id="delete-name"></strong> from the
         directory. This action cannot be undone.
       </p>
-      <p>ObjectId: <strong id="delete-id"></strong></p>
       <p class="error" id="delete-error" role="alert" hidden></p>
       <div class="dialog-footer">
         <button class="secondary" data-close autofocus>Keep student</button

@@ -123,14 +123,29 @@ function render() {
 function renderRows() {
   if (!loaded) return;
   const course = $("#course-filter").value;
+  const query = $("#search").value.trim().toLocaleLowerCase();
   const visible = students.filter(
-    (s) => !course || s.course === course,
+    (student) => {
+      const matchesCourse = !course || student.course === course;
+      const matchesQuery =
+        !query ||
+        student.name.toLocaleLowerCase().includes(query) ||
+        student.email.toLocaleLowerCase().includes(query);
+      return matchesCourse && matchesQuery;
+    },
   );
   $("#student-list").replaceChildren();
   for (const student of visible) {
     const row = document.createElement("tr");
+    row.className = "student-row";
+    row.addEventListener("click", () => showDetails(student));
+    const nameButton = element("button", "student-link", student.name);
+    nameButton.type = "button";
+    nameButton.setAttribute("aria-label", `View details for ${student.name}`);
+    const nameCell = document.createElement("td");
+    nameCell.append(nameButton);
     row.append(
-      element("td", "", student.name),
+      nameCell,
       element("td", "", student.email),
       element("td", "", student.course),
       element("td", "", student.yearLevel),
@@ -142,10 +157,11 @@ function renderRows() {
     ? "No matching students"
     : "No students yet";
   $("#empty-text").textContent = students.length
-    ? "Select a different course."
+    ? query
+      ? "Try another student name or email."
+      : "Select a different course."
     : "Click Add student to create a record.";
-  $("#results").textContent =
-    `Showing ${visible.length} of ${students.length} students`;
+  $("#results").textContent = `Showing ${visible.length} of ${students.length} students`;
 }
 
 async function loadStudents() {
@@ -176,8 +192,8 @@ function openForm(student = null) {
   errorAt("#form-error");
   $("#form-title").textContent = editingId ? "Edit student" : "Add student";
   $("#save").textContent = editingId ? "Save changes" : "Add student";
-  $("#editing-id").hidden = !editingId;
-  $("#editing-id").textContent = editingId ? `ObjectId: ${editingId}` : "";
+  $("#editing-id").hidden = true;
+  $("#editing-id").textContent = "";
   if (student)
     for (const key of ["name", "email", "course", "yearLevel"])
       form.elements[key].value = student[key];
@@ -189,6 +205,7 @@ async function showDetails(student) {
   selected = student;
   $("#details-content").textContent = "Loading student details…";
   $("#edit-details").disabled = true;
+  $("#delete-details").disabled = true;
   $("#details-dialog").showModal();
   try {
     const detail = await api(`/${student._id}`);
@@ -196,7 +213,6 @@ async function showDetails(student) {
     selected = detail;
     const list = document.createElement("dl");
     for (const [label, value] of [
-      ["ObjectId (_id)", detail._id],
       ["Full name", detail.name],
       ["Email address", detail.email],
       ["Course", detail.course],
@@ -206,6 +222,7 @@ async function showDetails(student) {
     }
     $("#details-content").replaceChildren(list);
     $("#edit-details").disabled = false;
+    $("#delete-details").disabled = false;
   } catch (error) {
     $("#details-content").replaceChildren(element("p", "error", error.message));
   }
@@ -214,7 +231,6 @@ async function showDetails(student) {
 function openDelete(student) {
   selected = student;
   $("#delete-name").textContent = student.name;
-  $("#delete-id").textContent = student._id;
   errorAt("#delete-error");
   $("#delete-dialog").showModal();
 }
@@ -302,41 +318,17 @@ $("#edit-details").addEventListener("click", () => {
   $("#details-dialog").close();
   openForm(selected);
 });
+$("#delete-details").addEventListener("click", () => {
+  $("#details-dialog").close();
+  openDelete(selected);
+});
 $("#refresh").addEventListener("click", loadStudents);
-async function operateById(action) {
-  if (busy) return;
-  const id = $("#search").value.trim();
-  errorAt("#id-error");
-  if (!/^[a-f\d]{24}$/i.test(id)) {
-    errorAt("#id-error", "Enter a valid 24-character MongoDB ObjectId.");
-    $("#search").focus();
-    return;
-  }
-  busy = true;
-  const controls = ["#search-by-id", "#edit-by-id", "#delete-by-id", "#add-student"];
-  controls.forEach((selector) => { $(selector).disabled = true; });
-  try {
-    if (action === "search") {
-      await showDetails({ _id: id });
-    } else {
-      const student = await api(`/${id}`);
-      if (action === "edit") openForm(student);
-      else openDelete(student);
-    }
-  } catch (error) {
-    errorAt("#id-error", error.message);
-  } finally {
-    busy = false;
-    controls.forEach((selector) => { $(selector).disabled = false; });
-  }
-}
-$("#search-by-id").addEventListener("click", () => operateById("search"));
-$("#edit-by-id").addEventListener("click", () => operateById("edit"));
-$("#delete-by-id").addEventListener("click", () => operateById("delete"));
+$("#search-button").addEventListener("click", renderRows);
+$("#search").addEventListener("input", renderRows);
 $("#search").addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     event.preventDefault();
-    operateById("search");
+    renderRows();
   }
 });
 $("#course-filter").addEventListener("change", renderRows);
