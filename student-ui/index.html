@@ -3,14 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#0f766e" />
     <title>Student Management System</title>
     <link rel="stylesheet" href="/styles.css" />
     <script src="/students.js" defer></script>
   </head>
   <body>
-    <main>
-      <h1>Student Management System</h1>
+    <main id="login-screen" class="login-card" hidden>
+      <p class="eyebrow">STUDENT RECORDS</p>
+      <h1>Welcome back</h1>
+      <p class="subheading">Log in to manage student records.</p>
+      <form id="login-form">
+        <label>Username<input name="username" autocomplete="username" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button class="primary login-submit" type="submit">Log in</button>
+      </form>
+    </main>
+    <main id="student-app" hidden>
+      <header class="page-header">
+        <div><p class="eyebrow">STUDENT RECORDS</p><h1>Student Management System</h1></div>
+        <div class="account"><span id="signed-in-user"></span><button id="logout" class="secondary">Log out</button></div>
+      </header>
       <div class="toolbar">
         <input
           id="search"

@@ -7,6 +7,60 @@ let loaded = false;
 let toastTimer;
 const form = $("#student-form");
 
+function showLogin(message = "") {
+  $("#student-app").hidden = true;
+  $("#login-screen").hidden = false;
+  $("#login-error").textContent = message;
+  $("#login-error").hidden = !message;
+}
+
+function showApp(username) {
+  $("#login-screen").hidden = true;
+  $("#student-app").hidden = false;
+  $("#signed-in-user").textContent = username;
+  loadStudents();
+}
+
+async function checkSession() {
+  try {
+    const response = await fetch("/api/auth/session");
+    if (!response.ok) return showLogin();
+    const session = await response.json();
+    showApp(session.username);
+  } catch {
+    showLogin("Unable to reach the server. Try refreshing the page.");
+  }
+}
+
+$("#login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const submit = $(".login-submit");
+  submit.disabled = true;
+  submit.textContent = "Logging in…";
+  $("#login-error").hidden = true;
+  try {
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || "Unable to log in.");
+    event.currentTarget.reset();
+    showApp(data.username);
+  } catch (error) {
+    showLogin(error.message);
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "Log in";
+  }
+});
+
+$("#logout").addEventListener("click", async () => {
+  await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  showLogin("You have logged out.");
+});
+
 async function api(path = "", options = {}) {
   let response;
   try {
@@ -24,6 +78,10 @@ async function api(path = "", options = {}) {
   }
   if (response.status === 204) return null;
   const data = await response.json().catch(() => null);
+  if (response.status === 401) {
+    showLogin(data?.message || "Your session has ended. Please log in again.");
+    throw new Error(data?.message || "Please log in again.");
+  }
   if (!response.ok)
     throw new Error(data?.message || "Something went wrong. Please try again.");
   return data;
@@ -354,4 +412,4 @@ courseInput.addEventListener("keydown", (event) => {
     closeCourses();
   }
 });
-loadStudents();
+checkSession();
