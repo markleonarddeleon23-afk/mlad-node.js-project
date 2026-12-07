@@ -29,10 +29,16 @@
         <input
           id="search"
           type="search"
-          aria-label="Enter Student Id"
-          placeholder="Enter Student Id"
+          aria-label="Search by student's name or email"
+          placeholder="Search by student's name or email"
         />
-        <button id="search-by-id">Search</button>
+        <button id="search-submit">Search</button>
+        <input
+          id="record-id"
+          type="text"
+          aria-label="Student ID for editing or deleting"
+          placeholder="Student ID for Edit/Delete"
+        />
         <button id="edit-by-id">Edit</button>
         <button id="delete-by-id" class="danger">Delete</button>
         <select id="course-filter" aria-label="Filter by course">
@@ -47,10 +53,10 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Email</th>
-              <th scope="col">Course</th>
-              <th scope="col">Year level</th>
+              <th scope="col" data-sort-header="name" aria-sort="ascending"><button class="sort-button" type="button">Name</button></th>
+              <th scope="col" data-sort-header="email" aria-sort="none"><button class="sort-button" type="button">Email</button></th>
+              <th scope="col" data-sort-header="course" aria-sort="none"><button class="sort-button" type="button">Course</button></th>
+              <th scope="col" data-sort-header="yearLevel" aria-sort="none"><button class="sort-button" type="button">Year level</button></th>
             </tr>
           </thead>
           <tbody id="student-list"></tbody>

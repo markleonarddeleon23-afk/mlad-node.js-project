@@ -59,6 +59,10 @@ select {
   min-width: 180px;
 }
 
+#record-id {
+  flex: 0 1 225px;
+}
+
 button {
   padding: 9px 14px;
   border: 1px solid #bbb;
@@ -300,6 +304,10 @@ dd {
     flex-basis: 100%;
   }
 
+  #record-id {
+    flex-basis: 100%;
+  }
+
   th,
   td {
     padding: 10px;
@@ -403,6 +411,23 @@ button {
 table { border: 0; }
 th, td { border-width: 0 0 1px; border-color: #e9eeec; padding: 14px 16px; }
 th { background: #f7faf9; color: #5a6a66; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+th[data-sort-header] { padding: 0; }
+.sort-button {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+.sort-button:hover { background: #edf4f2; }
+th[aria-sort="ascending"] .sort-button::after { content: "  ↑"; }
+th[aria-sort="descending"] .sort-button::after { content: "  ↓"; }
 tbody tr:last-child td { border-bottom: 0; }
 #results { color: #73817e; }
 dialog { border: 1px solid #e0e8e5; border-radius: 14px; box-shadow: 0 24px 70px #142b2740; }

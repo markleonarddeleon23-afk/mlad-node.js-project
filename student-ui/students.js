@@ -5,6 +5,8 @@ let editingId = null;
 let busy = false;
 let loaded = false;
 let toastTimer;
+let sortKey = "name";
+let sortDirection = 1;
 const form = $("#student-form");
 
 function showLogin(message = "") {
@@ -34,6 +36,7 @@ async function checkSession() {
 
 $("#login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const loginForm = event.currentTarget;
   const submit = $(".login-submit");
   submit.disabled = true;
   submit.textContent = "Logging in…";
@@ -42,11 +45,11 @@ $("#login-form").addEventListener("submit", async (event) => {
     const response = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))),
+      body: JSON.stringify(Object.fromEntries(new FormData(loginForm))),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || "Unable to log in.");
-    event.currentTarget.reset();
+    loginForm.reset();
     showApp(data.username);
   } catch (error) {
     showLogin(error.message);
@@ -122,9 +125,28 @@ function render() {
 function renderRows() {
   if (!loaded) return;
   const course = $("#course-filter").value;
-  const visible = students.filter(
-    (s) => !course || s.course === course,
-  );
+  const query = $("#search").value.trim().toLocaleLowerCase();
+  const visible = students
+    .filter((student) => {
+      const matchesCourse = !course || student.course === course;
+      const matchesQuery =
+        !query ||
+        student.name.toLocaleLowerCase().includes(query) ||
+        student.email.toLocaleLowerCase().includes(query);
+      return matchesCourse && matchesQuery;
+    })
+    .sort((a, b) => {
+      const left = a[sortKey];
+      const right = b[sortKey];
+      const comparison =
+        typeof left === "number" && typeof right === "number"
+          ? left - right
+          : String(left).localeCompare(String(right), undefined, {
+              sensitivity: "base",
+              numeric: true,
+            });
+      return comparison * sortDirection;
+    });
   $("#student-list").replaceChildren();
   for (const student of visible) {
     const row = document.createElement("tr");
@@ -141,7 +163,9 @@ function renderRows() {
     ? "No matching students"
     : "No students yet";
   $("#empty-text").textContent = students.length
-    ? "Select a different course."
+    ? query
+      ? "Try another name or email address."
+      : "Change the course filter to see more students."
     : "Click Add student to create a record.";
   $("#results").textContent =
     `Showing ${visible.length} of ${students.length} students`;
@@ -304,24 +328,20 @@ $("#edit-details").addEventListener("click", () => {
 $("#refresh").addEventListener("click", loadStudents);
 async function operateById(action) {
   if (busy) return;
-  const id = $("#search").value.trim();
+  const id = $("#record-id").value.trim();
   errorAt("#id-error");
   if (!/^[a-f\d]{24}$/i.test(id)) {
     errorAt("#id-error", "Enter a valid 24-character MongoDB ObjectId.");
-    $("#search").focus();
+    $("#record-id").focus();
     return;
   }
   busy = true;
-  const controls = ["#search-by-id", "#edit-by-id", "#delete-by-id", "#add-student"];
+  const controls = ["#edit-by-id", "#delete-by-id", "#add-student"];
   controls.forEach((selector) => { $(selector).disabled = true; });
   try {
-    if (action === "search") {
-      await showDetails({ _id: id });
-    } else {
-      const student = await api(`/${id}`);
-      if (action === "edit") openForm(student);
-      else openDelete(student);
-    }
+    const student = await api(`/${id}`);
+    if (action === "edit") openForm(student);
+    else openDelete(student);
   } catch (error) {
     errorAt("#id-error", error.message);
   } finally {
@@ -329,16 +349,42 @@ async function operateById(action) {
     controls.forEach((selector) => { $(selector).disabled = false; });
   }
 }
-$("#search-by-id").addEventListener("click", () => operateById("search"));
+$("#search-submit").addEventListener("click", () => {
+  errorAt("#id-error");
+  renderRows();
+});
 $("#edit-by-id").addEventListener("click", () => operateById("edit"));
 $("#delete-by-id").addEventListener("click", () => operateById("delete"));
 $("#search").addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     event.preventDefault();
-    operateById("search");
+    errorAt("#id-error");
+    renderRows();
   }
 });
 $("#course-filter").addEventListener("change", renderRows);
+
+document.querySelectorAll("[data-sort-header]").forEach((header) => {
+  header.querySelector("button").addEventListener("click", () => {
+    const nextKey = header.dataset.sortHeader;
+    if (sortKey === nextKey) sortDirection *= -1;
+    else {
+      sortKey = nextKey;
+      sortDirection = 1;
+    }
+    document.querySelectorAll("[data-sort-header]").forEach((item) => {
+      item.setAttribute(
+        "aria-sort",
+        item.dataset.sortHeader !== sortKey
+          ? "none"
+          : sortDirection === 1
+            ? "ascending"
+            : "descending",
+      );
+    });
+    renderRows();
+  });
+});
 
 const courseInput = $("#course-input");
 const courseOptions = $("#course-options");
