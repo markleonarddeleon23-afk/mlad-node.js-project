@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact CampusConnect with a question, suggestion, or request for student support.">
+  <title>CampusConnect | Contact Us</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/home">Campus<span>Connect</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/home">Home</a><a href="/about">About us</a><a class="active" href="/contact" aria-current="page">Contact</a><a href="/student">Students API</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Contact us</p><h1>How can we help?</h1><p>Send a question, share an idea, or tell us what information would make your student experience easier.</p></div></section>
+    <section class="section">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-heading"><p class="eyebrow">Reach our team</p><h2>Choose the way that works for you</h2><p>For this learning project, the contact details below are examples and can be replaced with your real information.</p></div>
+          <div class="contact-stack">
+            <article class="contact-card"><h3>Email</h3><p class="muted">For general questions and suggestions.</p><a href="mailto:hello@example.com">hello@example.com</a></article>
+            <article class="contact-card"><h3>Phone</h3><p class="muted">Available Monday to Friday, 9:00 AM–5:00 PM.</p><a href="tel:+630000000000">+63 000 000 0000</a></article>
+          </div>
+        </div>
+        <form class="form-card" action="/api/contact" method="post">
+          <h2>Send a message</h2>
+          <p class="muted">This demonstration form reloads the page after submission. Connect it to a database or email service to store messages.</p>
+          <div class="form-group"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="form-group"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-group"><label for="topic">Topic</label><select id="topic" name="topic"><option>General question</option><option>Student support</option><option>Suggestion</option></select></div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+          <button class="button" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-wrap"><p>&copy; 2026 CampusConnect. Built for student success.</p><a href="/home">Return home</a></div></footer>
+</body>
+</html>

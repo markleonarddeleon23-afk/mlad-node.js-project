@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/students.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Student Management System</h1>
+      <div class="toolbar">
+        <input
+          id="search"
+          type="search"
+          aria-label="Enter Student Id"
+          placeholder="Enter Student Id"
+        />
+        <button id="search-by-id">Search</button>
+        <button id="edit-by-id">Edit</button>
+        <button id="delete-by-id" class="danger">Delete</button>
+        <select id="course-filter" aria-label="Filter by course">
+          <option value="">All courses</option>
+        </select>
+        <button class="primary" id="add-student">Add student</button>
+        <button id="refresh" class="secondary">Refresh</button>
+      </div>
+      <div id="id-error" class="error" role="alert" hidden></div>
+      <div id="load-error" class="error" role="alert" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Course</th>
+              <th scope="col">Year level</th>
+            </tr>
+          </thead>
+          <tbody id="student-list"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty" role="status">
+        <h2 id="empty-title">Loading students...</h2>
+        <p id="empty-text">Please wait.</p>
+      </div>
+      <p id="results" aria-live="polite">Loading records...</p>
+    </main>
+    <dialog id="student-dialog" aria-labelledby="form-title">
+      <form id="student-form">
+        <div class="dialog-header">
+          <div><h2 id="form-title">Add student</h2></div>
+          <button type="button" class="close" data-close aria-label="Close">
+            ×
+          </button>
+        </div>
+        <p id="editing-id" hidden></p>
+        <label
+          >Full name<input
+            name="name"
+            required
+            placeholder="e.g. Juan Dela Cruz"
+            autocomplete="name" /></label
+        ><label
+          >Email address<input
+            name="email"
+            type="email"
+            required
+            placeholder="juan@example.com"
+            autocomplete="email"
+        /></label>
+        <div class="form-row">
+          <div class="course-field">
+            <label for="course-input">Course</label
+            ><input
+              id="course-input"
+              name="course"
+              required
+              placeholder="Select or type a course"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="course-options"
+            />
+            <div
+              id="course-options"
+              role="listbox"
+              aria-label="Courses"
+              hidden
+            ></div>
+          </div>
+          <label
+            >Year level<input
+              name="yearLevel"
+              type="number"
+              min="1"
+              step="1"
+              required
+              placeholder="e.g. 2"
+          /></label>
+        </div>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="dialog-footer">
+          <button type="button" class="secondary" data-close>Cancel</button
+          ><button class="primary" id="save" type="submit">Add student</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="details-dialog" aria-labelledby="details-title">
+      <div class="dialog-header">
+        <div><h2 id="details-title">Student details</h2></div>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <div id="details-content"></div>
+      <div class="dialog-footer">
+        <button class="secondary" data-close>Close</button
+        ><button class="primary" id="edit-details">Edit student</button>
+      </div>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <div class="dialog-header">
+        <h2 id="delete-title">Delete student?</h2>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <p class="dialog-intro">
+        This will permanently remove <strong id="delete-name"></strong> from the
+        directory. This action cannot be undone.
+      </p>
+      <p>ObjectId: <strong id="delete-id"></strong></p>
+      <p class="error" id="delete-error" role="alert" hidden></p>
+      <div class="dialog-footer">
+        <button class="secondary" data-close autofocus>Keep student</button
+        ><button class="danger" id="confirm-delete">Delete student</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
