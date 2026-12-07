@@ -55,8 +55,8 @@ select {
 }
 
 #search {
-  flex: 1;
-  min-width: 180px;
+  flex: 1 1 360px;
+  min-width: 220px;
 }
 
 button {
@@ -349,6 +349,25 @@ main {
   box-shadow: 0 10px 28px #17362e0c;
 }
 
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.account-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
 .toolbar {
   align-items: center;
   padding: 14px;
@@ -441,5 +460,14 @@ dialog {
   main {
     margin: 16px;
     padding: 16px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .account-controls {
+    margin-left: auto;
   }
 }
