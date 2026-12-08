@@ -111,6 +111,10 @@ function element(tag, className, text) {
 
 function render() {
   const courseNames = [...new Set(students.map((s) => s.course))].sort();
+  const yearLevels = new Set(students.map((s) => s.yearLevel));
+  $("#stat-total").textContent = students.length;
+  $("#stat-courses").textContent = courseNames.length;
+  $("#stat-years").textContent = yearLevels.size;
   const previous = $("#course-filter").value;
   $("#course-filter").replaceChildren(
     new Option("All courses", ""),
@@ -139,11 +143,21 @@ function renderRows() {
     const row = document.createElement("tr");
     row.className = "student-row";
     row.addEventListener("click", () => showDetails(student));
+    const initials = student.name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0] || "")
+      .join("")
+      .toLocaleUpperCase();
+    const avatar = element("span", "student-avatar", initials || "S");
+    avatar.setAttribute("aria-hidden", "true");
     const nameButton = element("button", "student-link", student.name);
     nameButton.type = "button";
     nameButton.setAttribute("aria-label", `View details for ${student.name}`);
     const nameCell = document.createElement("td");
-    nameCell.append(nameButton);
+    nameCell.className = "student-name-cell";
+    nameCell.append(avatar, nameButton);
     row.append(
       nameCell,
       element("td", "", student.email),
