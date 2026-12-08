@@ -2,15 +2,20 @@
   "name": "mlad-express",
   "version": "1.0.0",
   "description": "",
-  "main": "CampusPortal/server.js",
+  "main": "app2.js",
   "scripts": {
-    "start": "node CampusPortal/server.js",
-    "dev": "node --watch CampusPortal/server.js"
+    "start": "node app2.js",
+    "dev": "node --watch app2.js",
+    "start:portal": "node CampusPortal/server.js",
+    "dev:portal": "node --watch CampusPortal/server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": ">=20.19.0 <25.0.0"
+  },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

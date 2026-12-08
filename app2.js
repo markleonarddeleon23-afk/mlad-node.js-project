@@ -82,6 +82,10 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "student-ui", "index.html"));
 });
 
+app.get("/health", (_req, res) => {
+  return res.status(200).json({ status: "ok" });
+});
+
 // Return JSON errors so the student UI can display them.
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
@@ -96,10 +100,12 @@ app.use((error, req, res, next) => {
 });
 
 async function connectToDatabase() {
-  await mongoose.connect(
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/StudentDB",
-    { serverSelectionTimeoutMS: 5000 },
-  );
+  const mongoUri = process.env.MONGODB_URI;
+  if (!mongoUri) {
+    throw new Error("MONGODB_URI is not set. Add your MongoDB Atlas connection string to .env.");
+  }
+
+  await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 });
   console.log(`Connected to MongoDB database "${mongoose.connection.name}"`);
 }
 
