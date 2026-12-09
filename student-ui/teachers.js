@@ -27,13 +27,22 @@ async function checkSession() {
 
 $("#login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const loginForm = event.currentTarget;
+  const submit = $(".login-submit");
+  submit.disabled = true;
+  submit.textContent = "Logging in…";
+  $("#login-error").hidden = true;
   try {
-    const response = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))) });
+    const response = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(loginForm))) });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || "Unable to log in.");
-    event.currentTarget.reset();
+    loginForm.reset();
     await checkSession();
   } catch (error) { showLogin(error.message); }
+  finally {
+    submit.disabled = false;
+    submit.innerHTML = 'Log in <span aria-hidden="true">→</span>';
+  }
 });
 
 $("#logout").addEventListener("click", async () => {
