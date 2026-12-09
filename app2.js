@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const path = require("path");
 const crypto = require("crypto");
 const studentRoute = require("./routes/studentRoute");
+const teacherRoute = require("./routes/teacherRoute");
 
 const app = express();
 
@@ -45,6 +46,11 @@ app.use("/api/students", (req, res, next) => {
   if (!readSession(req)) return res.status(401).json({ message: "Please log in to manage students." });
   next();
 }, studentRoute);
+
+app.use("/api/teachers", (req, res, next) => {
+  if (!readSession(req)) return res.status(401).json({ message: "Please log in to manage teachers." });
+  next();
+}, teacherRoute);
 
 function safeEqual(value, expected) {
   if (typeof value !== "string" || typeof expected !== "string") return false;

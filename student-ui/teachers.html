@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#37358f" />
+    <title>Teachers | School Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/teachers.js" defer></script>
+  </head>
+  <body>
+    <main id="login-screen" class="login-screen" hidden>
+      <section class="login-showcase"><a class="brand-lockup" href="/"><span class="brand-mark">🎓</span><span class="brand-name">School<br />Management System</span></a><div class="showcase-copy"><p class="eyebrow">SCHOOL MANAGEMENT SYSTEM</p><h1>Every teacher record, in one place.</h1><p>Keep staff details organized and easy to manage.</p></div><p class="showcase-footer">A simpler way to manage school records.</p></section>
+      <section class="login-panel"><div class="login-card"><p class="eyebrow">ADMIN WORKSPACE</p><h2>Welcome back</h2><p class="login-description">Sign in to continue to your teacher directory.</p><form id="login-form"><label for="login-username">Username</label><input id="login-username" name="username" autocomplete="username" required /><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required /><p id="login-error" class="error" role="alert" hidden></p><button class="primary login-submit" type="submit">Log in</button></form></div></section>
+    </main>
+    <main id="teacher-app" class="app-shell" hidden>
+      <aside class="sidebar"><a class="brand-lockup" href="/"><span class="brand-mark">🎓</span><span class="brand-name">School<br />Management System</span></a><p class="sidebar-label">MENU</p><nav aria-label="Main navigation"><a class="nav-item" href="/"><span>Students</span></a><a class="nav-item is-active" href="/teachers.html" aria-current="page"><span>Teachers</span></a></nav><div class="sidebar-bottom"><span class="sidebar-status"><i></i> School workspace</span><span class="sidebar-caption">Teacher records in one place.</span></div></aside>
+      <section class="workspace"><header class="topbar"><div class="breadcrumb"><strong>Welcome Back!</strong></div><div class="account-controls"><span class="account-avatar">A</span><span class="account-name" id="signed-in-user"></span><button id="logout" class="secondary">Log out</button></div></header>
+        <section class="page-content"><header class="page-heading"><div><h1>Teachers</h1><p class="page-description"><a href="/">Dashboard</a> › Teachers</p></div><button class="primary add-button" id="add-teacher" type="button">＋ Add teacher</button></header>
+          <section class="stats-grid" aria-label="Teacher directory summary"><article class="stat-card"><span class="stat-label">Total teachers</span><strong id="stat-total">0</strong><span class="stat-note">Teacher records</span></article><article class="stat-card"><span class="stat-label">Subjects</span><strong id="stat-subjects">0</strong><span class="stat-note">Represented in directory</span></article><article class="stat-card"><span class="stat-label">Departments</span><strong id="stat-departments">0</strong><span class="stat-note">Across teacher records</span></article></section>
+          <section class="directory-card"><header class="directory-heading"><div><h2>All teachers</h2><p>Search the directory or filter it by department.</p></div><button id="refresh" class="secondary refresh-button">↻ Refresh</button></header><div class="toolbar"><label class="search-field"><span class="sr-only">Search teachers</span><input id="search" type="search" aria-label="Search teachers" placeholder="Search by name or email" /></label><button id="search-button" class="secondary">Search</button><label class="filter-field"><span class="sr-only">Filter by department</span><select id="department-filter" aria-label="Filter by department"><option value="">All departments</option></select></label></div><div id="load-error" class="error" role="alert" hidden></div><div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Email address</th><th>Subject</th><th>Department</th><th>Actions</th></tr></thead><tbody id="teacher-list"></tbody></table></div><div id="empty-state" class="empty" hidden><h3 id="empty-title">No teachers yet</h3><p id="empty-text">Click Add teacher to create a record.</p></div><footer class="directory-footer"><p id="results" aria-live="polite">Loading records...</p><span>Teacher directory</span></footer></section>
+        </section>
+      </section>
+    </main>
+    <dialog id="teacher-dialog"><form id="teacher-form"><div class="dialog-header"><div><p class="eyebrow">TEACHER RECORD</p><h2 id="form-title">Add teacher</h2></div><button type="button" class="close" data-close aria-label="Close">×</button></div><p class="dialog-description">Enter the teacher's information below.</p><label for="teacher-name">Full name</label><input id="teacher-name" name="name" required placeholder="e.g. Maria Santos" /><label for="teacher-email">Email address</label><input id="teacher-email" name="email" type="email" required placeholder="teacher@example.com" /><label for="teacher-subject">Subject</label><input id="teacher-subject" name="subject" required placeholder="e.g. Mathematics" /><label for="teacher-department">Department</label><input id="teacher-department" name="department" required placeholder="e.g. Science" /><p id="form-error" class="error" role="alert" hidden></p><div class="dialog-footer"><button type="button" class="secondary" data-close>Cancel</button><button id="save" class="primary" type="submit">Add teacher</button></div></form></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
