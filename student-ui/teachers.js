@@ -81,6 +81,7 @@ function renderRows() {
     nameCell.append(avatar, text("span", teacher.name));
     row.append(nameCell, text("td", teacher.email), text("td", teacher.subject), text("td", teacher.department));
     const actions = document.createElement("td");
+    actions.className = "teacher-actions";
     const edit = text("button", "Edit"); edit.type = "button"; edit.className = "secondary"; edit.addEventListener("click", () => openForm(teacher));
     const remove = text("button", "Delete"); remove.type = "button"; remove.className = "danger"; remove.style.marginLeft = "6px"; remove.addEventListener("click", () => deleteTeacher(teacher));
     actions.append(edit, remove); row.append(actions); body.append(row);
