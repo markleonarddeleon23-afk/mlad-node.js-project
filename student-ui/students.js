@@ -62,6 +62,19 @@ $("#logout").addEventListener("click", async () => {
   showLogin("You have logged out.");
 });
 
+const sidebarToggle = $("#sidebar-toggle");
+sidebarToggle.addEventListener("click", () => {
+  const collapsed = $("#student-app").classList.toggle("sidebar-collapsed");
+  sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+  sidebarToggle.setAttribute(
+    "aria-label",
+    collapsed ? "Show dashboard menu" : "Hide dashboard menu",
+  );
+  sidebarToggle.title = collapsed
+    ? "Show dashboard menu"
+    : "Hide dashboard menu";
+});
+
 async function api(path = "", options = {}) {
   let response;
   try {
