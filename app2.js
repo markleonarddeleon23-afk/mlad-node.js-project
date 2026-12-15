@@ -4,6 +4,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
 const crypto = require("crypto");
+const connectToDatabase = require("./config/database");
+const errorHandler = require("./middleware/errorHandler");
 const studentRoute = require("./routes/studentRoute");
 const teacherRoute = require("./routes/teacherRoute");
 
@@ -93,27 +95,7 @@ app.get("/health", (_req, res) => {
 });
 
 // Return JSON errors so the student UI can display them.
-app.use((error, req, res, next) => {
-  if (res.headersSent) return next(error);
-  if (error.type === "entity.parse.failed") {
-    return res.status(400).json({ message: "Invalid JSON data." });
-  }
-  if (error.type === "entity.too.large") {
-    return res.status(413).json({ message: "Request body must be 64 KB or smaller." });
-  }
-  console.error(`Unable to process request: ${error.message}`);
-  return res.status(500).json({ message: "Unable to process request." });
-});
-
-async function connectToDatabase() {
-  const mongoUri = process.env.MONGODB_URI;
-  if (!mongoUri) {
-    throw new Error("MONGODB_URI is not set. Add your MongoDB Atlas connection string to .env.");
-  }
-
-  await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 });
-  console.log(`Connected to MongoDB database "${mongoose.connection.name}"`);
-}
+app.use(errorHandler);
 
 async function startServer() {
   await connectToDatabase();
